@@ -1,28 +1,49 @@
 # Map Studio
 
-Build interactive SVG maps in WordPress with region-specific content, custom colors, smooth vector zoom, and an optional clickable region list.
+[![Checks](https://github.com/carlosrudriguez/map-studio/actions/workflows/checks.yml/badge.svg)](https://github.com/carlosrudriguez/map-studio/actions/workflows/checks.yml)
 
-Map Studio is designed for site owners and editors who need polished, configurable maps without building custom templates for each project. Create a map in the WordPress dashboard, choose a built-in SVG map, add content to the regions that matter, and publish it anywhere with a shortcode.
+Turn one of 57 SVG maps into an interactive guide in WordPress. Add a story, address or photo to each region, then publish the map with a shortcode. Visitors can select a region or find it by name.
 
-## What It Does
+**[Explore the live demo](https://carlosrudriguez.github.io/map-studio/)** · [Download the plugin](https://github.com/carlosrudriguez/map-studio/releases/latest) · [Release history](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
 
-- Creates reusable map records in the WordPress admin.
-- Lets editors choose from the bundled SVG map library.
-- Adds rich content to individual regions with the standard WordPress editor.
-- Makes only content-filled regions clickable on the public map.
-- Supports optional custom colors per region.
-- Provides global colors for inactive regions, active regions, hover states, strokes, and info bubbles.
-- Adds an optional public region list sidebar, shown only for regions that have content.
-- Lets the region list appear on the left or right side of the map.
-- Optionally adds immediate, accent-insensitive region search above the public region list.
-- Lets editors filter every region in the dashboard while configuring content.
-- Lets editors duplicate an existing map as a draft from the Maps list.
-- Uses SVG `viewBox` zooming so clicked regions stay crisp instead of becoming pixelated.
-- Supports multiple maps on the same page with isolated styles and interactions.
+[![Flavors of Mexico demo showing a click on Sonora, zoom reset and a search for Yucatán](showcase/tour.gif)](https://carlosrudriguez.github.io/map-studio/)
 
-## Included Maps
+In the demo, try searching for `yucatan` to find **Yucatán**. The map uses the plugin’s frontend scripts with a custom page theme that highlights the ten states with recipes.
 
-Map Studio discovers SVG files from `assets/maps/`. The current library includes 57 maps:
+## Publish your first map
+
+1. Download the plugin ZIP from the [latest release](https://github.com/carlosrudriguez/map-studio/releases/latest). In WordPress, go to **Plugins → Add Plugin → Upload Plugin**, install the ZIP and activate Map Studio.
+2. Open **Map Studio → Maps** and add a map. Give it a title and choose a base map in **Map Setup**.
+3. In **Region Content**, select a region and add content. Only regions with content become clickable. Use **Appearance** to set individual region colors.
+4. To let visitors search, enable **Region list** and **Region search**. Choose a sidebar position and a search placeholder.
+5. Publish the map and copy its shortcode into a Shortcode block in a page or post. Replace `123` below with your map’s ID.
+
+```text
+[map_studio id="123"]
+```
+
+<details>
+<summary>View the WordPress editor and the finished map</summary>
+
+### WordPress editor
+
+![Map Setup in WordPress with Mexico selected, region search enabled and the sidebar on the right](showcase/editor.png)
+
+### Visitor view
+
+![Flavors of Mexico with ten states highlighted and a searchable list](showcase/frontend.png)
+
+</details>
+
+## Working with regions
+
+- **Find a region.** Use **Filter regions** in the editor to search the whole map. The visitor list only includes regions with content.
+- **Explain the colors.** Add a map legend and choose whether the region list starts collapsed. A color alone does not make a region clickable.
+- **Reuse a map.** Choose **Duplicate** under a map title to create a draft with the same content, colors, legend and sidebar settings.
+- **Compare maps.** Each shortcode has its own styles, zoom and controls, so several maps can share a page.
+
+<details>
+<summary>Browse all 57 included maps and their IDs</summary>
 
 - Africa (`AFRICA`)
 - Argentina (`AR`)
@@ -82,71 +103,15 @@ Map Studio discovers SVG files from `assets/maps/`. The current library includes
 - United States (`US`)
 - World (`WORLD`)
 
-## How To Use
-
-1. Upload and activate the plugin in WordPress.
-2. Go to **Map Studio > Maps**.
-3. Add a new map and give it a title.
-4. Choose a base map in **Map Setup**.
-5. Add content to the regions you want visitors to click.
-6. Optional: enable **Region list** and choose whether the sidebar appears on the left or right.
-7. Optional: enable **Region search** and customize the public search placeholder.
-8. Use **Filter regions** in the editor to find regions quickly on larger maps.
-9. Optional: adjust selected region colors and global map colors in **Appearance**.
-10. Publish the map.
-11. Copy the shortcode into a page, post, or template area:
-
-```text
-[map_studio id="123"]
-```
-
-Replace `123` with the ID of the published Map Studio map.
-
-To reuse an existing configuration, use the **Duplicate** row action beneath a map title. Map Studio creates a draft named `Copy of [original title]` with the same map content, colors, legend, sidebar, and search settings.
-
-## Public Behavior
-
-Visitors can interact with a map in two ways:
-
-- Click a highlighted region directly on the SVG map.
-- Click the matching name in the optional region list sidebar.
-
-Both actions open the same content bubble and trigger the same map zoom behavior. Regions without content remain inactive, even if they have a custom color in the editor.
-
-When region search is enabled, typing in the sidebar filters its content-backed regions immediately. Matching ignores capitalization and accents, and clearing the field restores the complete list.
+</details>
 
 ## Requirements
 
-- WordPress with standard plugin support.
-- PHP 8.0 or newer.
-- A theme or page layout wide enough to display responsive SVG content.
-
-There is no Composer, npm, or build pipeline required.
+WordPress with plugin support and PHP 8.0 or newer. No build step, Composer or npm installation is required.
 
 ## Development
 
-The plugin is intentionally small and framework-free. The main entry point is `map-studio.php`, PHP classes live in `includes/`, admin and frontend assets live in `assets/`, and deterministic CLI checks live in `tests/contracts.php`.
-
-Run the contract suite with:
-
-```bash
-php tests/contracts.php
-```
-
-Useful syntax checks after editing PHP or JavaScript:
-
-```bash
-php -l map-studio.php
-php -l includes/MapMeta.php
-php -l includes/Admin/MapMetaBox.php
-php -l includes/Admin/MapDashboardSection.php
-php -l includes/Admin/MapSettingsFields.php
-php -l includes/Frontend/Shortcode.php
-php -l tests/contracts.php
-node --check assets/js/admin.js
-node --check assets/js/frontend.js
-node --check assets/js/viewbox-animation.js
-```
+Run `php tests/contracts.php` from a Git checkout. The [contribution guide](CONTRIBUTING.md) covers setup, syntax checks, the local demo and pull requests.
 
 ## License
 
